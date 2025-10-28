@@ -47,7 +47,7 @@ router.post('/',
       };
 
       console.log('🔐 Creating donation for user:', req.user?.id || 'GUEST');
-      console.log('📝 Donation data:', donationData);
+      console.log('� Request body:', req.body);
 
       // Add ngoId if provided (optional)
       if (req.body.ngoId) {
@@ -57,7 +57,10 @@ router.post('/',
       // Add amount for MONEY donations
       if (req.body.type === 'MONEY' && req.body.amount) {
         donationData.amount = req.body.amount;
+        console.log('💰 Amount added:', req.body.amount);
       }
+      
+      console.log('📝 Final donation data:', donationData);
 
       // Add quantity for non-money donations
       if (req.body.quantity) {
